@@ -37,7 +37,6 @@ export const FlagGame: React.FC<FlagGameProps> = ({ onBack }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const {
-    pool,
     currentCountry,
     options,
     selectedOption,

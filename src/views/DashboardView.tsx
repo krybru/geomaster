@@ -1,7 +1,6 @@
 import React from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  Gamepad2,
   Layers,
   Flag,
   MapPin,
@@ -20,7 +19,7 @@ import { db } from '../db';
 import type { TabId } from '../types/navigation';
 
 interface DashboardViewProps {
-  onNavigate: (tab: TabId, gameMode?: 'flags' | 'capitals' | 'shapes' | 'memory') => void;
+  onNavigate: (tab: TabId, gameMode?: 'flags' | 'capitals' | 'shapes') => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
@@ -85,7 +84,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       subtitle: '197 flag narodowych',
       desc: 'Rozpoznawaj kraje na podstawie barw narodowych w trybie 4 opcji lub wpisywania tekstu.',
       icon: Flag,
-      active: true,
       badge: 'Dostępne',
       badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
     },
@@ -95,7 +93,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       subtitle: '197 stolic i metropolii',
       desc: 'Dwukierunkowy quiz sprawdzający wiedzę: kraj → stolica oraz stolica → państwo.',
       icon: MapPin,
-      active: true,
       badge: 'Dostępne',
       badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300',
     },
@@ -105,19 +102,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       subtitle: '167 konturów SVG',
       desc: 'Identyfikuj kraje po wyizolowanych wektorowych konturach granic bez sąsiednich państw.',
       icon: Layers,
-      active: true,
       badge: 'Dostępne',
       badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300',
-    },
-    {
-      id: 'memory' as const,
-      title: 'Memory geograficzne',
-      subtitle: 'Ćwiczenie pamięci',
-      desc: 'Dopasowywanie par państw i symboli w minimalistycznej siatce kafelków.',
-      icon: Gamepad2,
-      active: false,
-      badge: 'Wkrótce',
-      badgeColor: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
     },
   ];
 
@@ -203,24 +189,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {modes.map((m) => {
             const Icon = m.icon;
             return (
               <div
                 key={m.id}
-                onClick={() => {
-                  if (m.active) {
-                    onNavigate('games', m.id);
-                  } else {
-                    onNavigate('games');
-                  }
-                }}
-                className={`p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs group ${
-                  m.active
-                    ? 'hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5'
-                    : 'opacity-70'
-                }`}
+                onClick={() => onNavigate('games', m.id)}
+                className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs group hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -246,15 +222,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold">
-                  <span
-                    className={
-                      m.active
-                        ? 'text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5'
-                        : 'text-slate-400 dark:text-slate-500'
-                    }
-                  >
-                    {m.active && <Play className="w-3.5 h-3.5 fill-current" />}
-                    {m.active ? 'Zagraj teraz' : 'Zobacz szczegóły'}
+                  <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    Zagraj teraz
                   </span>
                   <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
                 </div>

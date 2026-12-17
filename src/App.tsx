@@ -16,7 +16,7 @@ import type { TabId } from './types/navigation';
 
 export const App: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<TabId>('dashboard');
-  const [selectedGameMode, setSelectedGameMode] = useState<'flags' | 'capitals' | 'shapes' | 'memory' | null>(null);
+  const [selectedGameMode, setSelectedGameMode] = useState<'flags' | 'capitals' | 'shapes' | null>(null);
   const { theme, toggleTheme } = useTheme();
 
   // Reactive user stats for the header
@@ -26,7 +26,7 @@ export const App: React.FC = () => {
     initializeDatabase();
   }, []);
 
-  const handleNavigate = (tab: TabId, gameMode?: 'flags' | 'capitals' | 'shapes' | 'memory') => {
+  const handleNavigate = (tab: TabId, gameMode?: 'flags' | 'capitals' | 'shapes') => {
     setCurrentTab(tab);
     if (tab === 'games' && gameMode) {
       setSelectedGameMode(gameMode);

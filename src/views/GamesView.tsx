@@ -3,25 +3,21 @@ import {
   Layers,
   Flag,
   MapPin,
-  Gamepad2,
   Play,
-  ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { FlagGame } from '../components/games/FlagGame';
 import { CapitalsGame } from '../components/games/CapitalsGame';
 import { ShapesGame } from '../components/games/ShapesGame';
 
-type ActiveGameMode = 'flags' | 'capitals' | 'shapes' | 'memory' | null;
+type ActiveGameMode = 'flags' | 'capitals' | 'shapes' | null;
 
 interface GameItem {
-  id: 'flags' | 'capitals' | 'shapes' | 'memory';
+  id: 'flags' | 'capitals' | 'shapes';
   title: string;
   subtitle: string;
   description: string;
   icon: React.ElementType;
   itemsCount: string;
-  isAvailable: boolean;
   accentColor: string;
 }
 
@@ -34,9 +30,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
   const [activeGame, setActiveGame] = useState<ActiveGameMode>(initialMode);
 
   useEffect(() => {
-    if (initialMode) {
-      setActiveGame(initialMode);
-    }
+    setActiveGame(initialMode);
   }, [initialMode]);
 
   const handleBack = () => {
@@ -52,7 +46,6 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
       description: 'Rozpoznawaj kraje na podstawie wektorowych barw narodowych w trybie 4 opcji lub wpisywania tekstu.',
       icon: Flag,
       itemsCount: '197 flag',
-      isAvailable: true,
       accentColor: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50',
     },
     {
@@ -62,7 +55,6 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
       description: 'Quiz dwukierunkowy: wskaż stolicę dla danego państwa lub odgadnij kraj na podstawie nazwy stolicy.',
       icon: MapPin,
       itemsCount: '197 stolic',
-      isAvailable: true,
       accentColor: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50',
     },
     {
@@ -72,18 +64,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
       description: 'Identyfikuj kraje po wyizolowanych wektorowych konturach granic SVG bez sąsiednich państw.',
       icon: Layers,
       itemsCount: '167 konturów',
-      isAvailable: true,
       accentColor: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50',
-    },
-    {
-      id: 'memory',
-      title: 'Memory geograficzne',
-      subtitle: 'Pamięć wzrokowa',
-      description: 'Dopasowywanie par państwo-flaga w siatce kafelków. Ćwicz pamięć skojarzeniową.',
-      icon: Gamepad2,
-      itemsCount: 'W przygotowaniu',
-      isAvailable: false,
-      accentColor: 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800',
     },
   ];
 
@@ -112,17 +93,13 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
       </div>
 
       {/* Game Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {games.map((game) => {
           const Icon = game.icon;
           return (
             <div
               key={game.id}
-              className={`p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 transition-all duration-200 flex flex-col justify-between shadow-xs ${
-                game.isAvailable
-                  ? 'hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5'
-                  : 'opacity-60'
-              }`}
+              className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 transition-all duration-200 flex flex-col justify-between shadow-xs hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -131,13 +108,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
                   >
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${
-                      game.isAvailable
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                    }`}
-                  >
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                     {game.itemsCount}
                   </span>
                 </div>
@@ -154,22 +125,13 @@ export const GamesView: React.FC<GamesViewProps> = ({ initialMode = null, onRese
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                {game.isAvailable ? (
-                  <button
-                    onClick={() => setActiveGame(game.id as ActiveGameMode)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:text-slate-950 text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Rozpocznij quiz</span>
-                  </button>
-                ) : (
-                  <button
-                    disabled
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 text-xs font-medium cursor-not-allowed text-center"
-                  >
-                    W przygotowaniu
-                  </button>
-                )}
+                <button
+                  onClick={() => setActiveGame(game.id)}
+                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:text-slate-950 text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Rozpocznij quiz</span>
+                </button>
               </div>
             </div>
           );

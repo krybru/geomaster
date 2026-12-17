@@ -13,9 +13,6 @@ import {
   XCircle,
   ArrowRight,
   Target,
-  Sparkles,
-  HelpCircle,
-  Check,
 } from 'lucide-react';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';

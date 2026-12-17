@@ -9,8 +9,6 @@ import {
   Check,
   X,
   ArrowRight,
-  RotateCcw,
-  Sliders,
   Sparkles,
 } from 'lucide-react';
 import { geoMercator, geoPath } from 'd3-geo';

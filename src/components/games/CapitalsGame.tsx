@@ -6,7 +6,6 @@ import {
   Keyboard,
   ListFilter,
   Sparkles,
-  ArrowLeftRight,
 } from 'lucide-react';
 import {
   useQuizEngine,
@@ -42,7 +41,6 @@ export const CapitalsGame: React.FC<CapitalsGameProps> = ({ onBack }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const {
-    pool,
     currentCountry,
     options,
     selectedOption,
